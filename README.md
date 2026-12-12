@@ -27,6 +27,17 @@ A VaR number is only useful if it is right about as often as it claims. At 95% c
 
 ## Run it
 
+Works on Python 3.10 through 3.14 (tested in CI on Linux and on Windows with 3.14).
+
+**Windows:** double-click `run.bat`, or in a terminal in the project folder:
+
+```
+py -m pip install -r requirements.txt
+py -m streamlit run app.py
+```
+
+**macOS / Linux:**
+
 ```bash
 git clone https://github.com/fatinewanees-tech/portfolio-risk-dashboard.git
 cd portfolio-risk-dashboard
@@ -34,9 +45,16 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Run the tests with `pytest`.
+The dashboard opens in your browser at http://localhost:8501. Run the tests with `py -m pytest` (or `pytest`).
 
 To host it for free, deploy the repo on [Streamlit Community Cloud](https://streamlit.io/cloud) with `app.py` as the entry point.
+
+**If pip says "No matching distribution found":** your pip is probably pointed at a package index other than PyPI. Check with `py -m pip config list`, then install straight from PyPI:
+
+```
+py -m pip install --upgrade pip
+py -m pip install -r requirements.txt --index-url https://pypi.org/simple --no-cache-dir
+```
 
 ## Project layout
 
